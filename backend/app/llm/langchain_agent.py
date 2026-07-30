@@ -1,7 +1,7 @@
 """
 LangChain Agent — ReAct + PlanAndExecute 双模 Agent
 
-将 82 个 MCP Tool 包装为 LangChain Tool, 提供:
+将 92 个 MCP Tool 包装为 LangChain Tool, 提供:
 - ReAct Agent: 思考→行动→观察 循环 (简单任务)
 - PlanAndExecute Agent: 规划→执行→重规划 (复杂任务)
 """
@@ -27,7 +27,7 @@ def _build_llm():
     presets=config.get("presets",{})
     preset=presets.get(active,{})
     return ChatOpenAI(
-        model=preset.get("model","deepseek-chat"),
+        model=preset.get("model","deepseek-v4-flash"),
         api_key=preset.get("api_key",""),
         base_url=preset.get("base_url","https://api.deepseek.com"),
         temperature=0,
@@ -45,7 +45,7 @@ def build_langchain_tools(tool_names: List[str] = None) -> list:
     for t in sorted(registry._tools.values(), key=lambda x: x.name):
         if tool_names and t.name not in tool_names:
             continue
-        #只暴露只读工具给 ReAct; PlanExecute 在全量 82 上跑
+        #只暴露只读工具给 ReAct; PlanExecute 在全量 92 上跑
         if t.risk_level.value != "read_only":
             continue
         tools.append(_wrap_one_tool(t))
@@ -53,7 +53,7 @@ def build_langchain_tools(tool_names: List[str] = None) -> list:
     return tools
 
 def build_all_langchain_tools() -> list:
-    """包装全部 82 个 MCP Tool 为 LangChain Tool"""
+    """包装全部 92 个 MCP Tool 为 LangChain Tool"""
     from app.mcp_plugins.base import registry
     tools=[]
     for t in sorted(registry._tools.values(), key=lambda x: x.name):
@@ -78,7 +78,6 @@ def _wrap_one_tool(mcp_tool) -> callable:
             params.append(f"{pname}:bool={default if default is not None else False}")
         else:
             params.append(f'{pname}:str="{default or ""}"')
-    param_str=", ".join(params) if params else ""
 
     # 动态创建工具函数
     def make_handler(tool_name):
@@ -131,7 +130,7 @@ async def react_chat(user_input: str) -> AsyncGenerator[Dict[str,Any], None]:
 # 4. PlanAndExecute Agent (复杂任务)
 #══════════════════════════════════════════
 
-_PLANNER_PROMPT="""你是麒麟智能运维调度中心的规划器。
+_PLANNER_PROMPT="""你是智能运维调度中心的规划器。
 
 根据用户输入, 生成一个执行计划。每步调用一个 MCP 工具。
 
@@ -163,7 +162,7 @@ def _build_planner_prompt():
     tool_list="\n".join(tools_desc)
     return _PLANNER_PROMPT+f"\n\n可用工具列表 ({len(tools_desc)} 个):\n{tool_list}"
 
-_RETRY_PROMPT="""你是麒麟智能运维的故障修复器。
+_RETRY_PROMPT="""你是智能运维的故障修复器。
 
 一个 MCP 工具调用失败了, 请分析错误并修正参数后重试。
 
@@ -177,7 +176,7 @@ _RETRY_PROMPT="""你是麒麟智能运维的故障修复器。
 
 如果错误是参数类型/值问题, 修正参数; 如果是工具不可用/权限问题, 将 fixed_params 设为 null。只输出 JSON。"""
 
-_REPLAN_PROMPT="""你是麒麟智能运维调度中心的重新规划器。
+_REPLAN_PROMPT="""你是智能运维调度中心的重新规划器。
 
 以下步骤执行失败, 请重新规划剩余步骤。已知上下文:
 - 原始意图: {intent}

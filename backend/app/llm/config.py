@@ -51,11 +51,6 @@ _DEFAULT_BASE_URL="https://api.deepseek.com"
 _DEFAULT_MODEL="deepseek-v4-flash"
 _DEFAULT_API_KEY=""
 
-"""
-方法: get_llm_config(), 读取 LLM 配置 — JSON 文件优先, .env 兜底
-
-返回 dict: {provider, base_url, model, api_key}
-"""
 def get_llm_config():
     """读取 LLM 配置 — JSON 文件优先, .env 兜底
 
@@ -64,24 +59,8 @@ def get_llm_config():
     if LLM_CONFIG_PATH.is_file():
         try:
             cfg=json.loads(LLM_CONFIG_PATH.read_text(encoding="utf-8"))
-            # 新格式：包含 presets
             if "presets" in cfg:
                 return cfg
-            # 旧格式：单配置，转换为新格式
-            if cfg.get("provider") and cfg.get("model"):
-                return {
-                    "active_preset": cfg.get("active_preset", "deepseek"),
-                    "presets": {
-                        "deepseek": {
-                            "provider": cfg["provider"],
-                            "base_url": cfg.get("base_url", ""),
-                            "model": cfg["model"],
-                            "api_key": cfg.get("api_key", ""),
-                        },
-                        "qwen": {"provider": "qwen", "base_url": "https://dashscope.aliyuncs.com/compatible-mode", "model": "", "api_key": ""},
-                        "doubao": {"provider": "openai", "base_url": "https://ark.cn-beijing.volces.com/api/v3", "model": "", "api_key": ""},
-                    },
-                }
         except (json.JSONDecodeError,KeyError):
             logger.warning("llm_config.json 格式错误, 回退 .env")
 
@@ -103,8 +82,6 @@ cfg: {provider, base_url, model, api_key}
 """
 def save_preset_config(preset_id, cfg):
     config = get_llm_config()
-    if "presets" not in config:
-        config["presets"] = {}
     existing = config["presets"].get(preset_id, {})
     incoming_key = cfg.get("api_key", "")
     # 前端留空时保留已有 Key，有输入时覆盖

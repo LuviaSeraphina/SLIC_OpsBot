@@ -229,7 +229,7 @@ async def _persist_chat(session_id,user_input,events,tools_called,stage_input_ev
                 })
 
             elif etype in ("tool_result","step_result"):
-                #v4.0: Orchestrator 发 step_result (字段 tool/summary), 旧路径 tool_result (字段 tool_name/result)
+                #v4.0: Orchestrator 发 step_result (字段 tool/summary)
                 tname=edata.get("tool","") or edata.get("tool_name","")
                 result_data=edata.get("result",{})
                 #更新最近匹配的 tool_call 状态

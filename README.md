@@ -1,4 +1,4 @@
-# XikiyAIOps — Linux 智能运维 Agent
+# SLIC_OpsBot — Linux 智能运维 Agent
 
 > 用自然语言管理 Linux 服务器。AI 不接触 Shell，全部走 92 个安全封装的 MCP 运维工具。
 

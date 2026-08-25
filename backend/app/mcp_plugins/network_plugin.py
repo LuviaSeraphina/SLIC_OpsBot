@@ -462,7 +462,7 @@ def network_http_check(url,timeout=5):
             return _error_response("network_http_check","URL 必须以 http:// 或 https:// 开头")
         start=_time.time()
         try:
-            req=urllib.request.Request(url,headers={"User-Agent":"XikiyAIOps/1.0"})
+            req=urllib.request.Request(url,headers={"User-Agent":"SLIC_OpsBot/1.0"})
             resp=urllib.request.urlopen(req,timeout=timeout)
             elapsed=round((_time.time()-start)*1000,2)
             return _make_response("network_http_check",

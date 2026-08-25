@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-# XikiyAIOps 启动脚本 v1.2.0
+# SLIC_OpsBot 启动脚本 v1.2.0
 #
 # Agent 以 xikiy 最低权限用户运行
 # 用法: bash scripts/start.sh
@@ -31,7 +31,7 @@ if systemctl list-unit-files xikiy-aiops.service &>/dev/null; then
 fi
 
 #── 直接模式 ──
-echo -e "${BOLD}${GREEN}  XikiyAIOps 启动中 (User=xikiy)${NC}"
+echo -e "${BOLD}${GREEN}  SLIC_OpsBot 启动中 (User=xikiy)${NC}"
 
 if [ ! -f "$BACKEND_DIR/.venv/bin/uvicorn" ]; then
   echo -e "  ${RED}[✗]${NC} .venv 不存在, 请先运行: bash scripts/deploy.sh"

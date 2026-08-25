@@ -31,7 +31,7 @@ _RISK_PERMISSION_MAP={
 
 
 # 专用低权限用户配置
-# XikiyAIOps 专用系统用户 (建议部署时创建)
+# SLIC_OpsBot 专用系统用户 (建议部署时创建)
 # sudo useradd -r -s /bin/false -d /nonexistent -M xikiy
 _XIKIY_OPS_USER="xikiy"
 
@@ -363,12 +363,12 @@ def permission_summary():
 
 
 """
-方法: setup_instructions(), 返回创建 XikiyAIOps 专用低权限用户的命令指引
+方法: setup_instructions(), 返回创建 SLIC_OpsBot 专用低权限用户的命令指引
 应在首次部署时引导运维人员执行
 """
 def setup_instructions():
     return {
-        "title": "XikiyAIOps 专用低权限用户创建指引",
+        "title": "SLIC_OpsBot 专用低权限用户创建指引",
         "description": "为遵循最小权限原则, 建议创建专用系统用户运行高风险操作",
         "steps": [
             {

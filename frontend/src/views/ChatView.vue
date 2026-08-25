@@ -54,7 +54,7 @@
               <path d="M22 40l10 7 10-7" stroke="var(--color-accent)" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.4" />
             </svg>
           </div>
-          <h1 class="welcome-title">XikiyAIOps Agent</h1>
+          <h1 class="welcome-title">SLIC_OpsBot Agent</h1>
           <p class="welcome-desc">通过自然语言对话，感知系统状态、排查故障、执行运维操作</p>
 
         </div>

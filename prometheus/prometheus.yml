@@ -1,4 +1,4 @@
-# XikiyAIOps Prometheus 配置
+# SLIC_OpsBot Prometheus 配置
 # 部署时建议软链到 /etc/prometheus/prometheus.yml
 
 global:

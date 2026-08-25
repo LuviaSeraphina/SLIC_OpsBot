@@ -1,4 +1,4 @@
-# XikiyAIOps — 最小权限 sudo 白名单
+# SLIC_OpsBot — 最小权限 sudo 白名单
 # xikiy 组成员可通过 sudo -n 免密执行以下命令
 # 每条命令都已通过 MCP Tool handler 三层安全校验后才到达 sudo
 

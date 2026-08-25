@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-# XikiyAIOps 一键部署 v1.2.0 (amd64)
+# SLIC_OpsBot 一键部署 v1.2.0 (amd64)
 # 用法: sudo bash scripts/deploy.sh
 # ============================================================
 set -euo pipefail
@@ -21,7 +21,7 @@ _PROD_DIR="/opt/xikiy-aiops"
 
 echo -e "${BOLD}${GREEN}"
 echo "  ╔══════════════════════════════════════╗"
-echo "  ║   XikiyAIOps 一键部署 v1.2.0          ║"
+echo "  ║   SLIC_OpsBot 一键部署 v1.2.0        ║"
 echo "  ╚══════════════════════════════════════╝"
 echo -e "${NC}"
 
@@ -214,7 +214,7 @@ fi
 _SVC_FILE="/etc/systemd/system/xikiy-aiops.service"
 sudo tee "$_SVC_FILE" > /dev/null << SVCEOF
 [Unit]
-Description=XikiyAIOps — 麒麟安全智能运维 Agent
+Description=SLIC_OpsBot — 麒麟安全智能运维 Agent
 After=network-online.target
 Wants=network-online.target
 

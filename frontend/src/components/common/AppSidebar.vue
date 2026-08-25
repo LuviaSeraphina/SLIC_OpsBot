@@ -10,7 +10,7 @@
         </svg>
       </div>
       <transition name="fade">
-        <span v-if="!collapsed" class="brand-name">XikiyAIOps</span>
+        <span v-if="!collapsed" class="brand-name">SLIC_OpsBot</span>
       </transition>
       <button
         class="collapse-btn"
